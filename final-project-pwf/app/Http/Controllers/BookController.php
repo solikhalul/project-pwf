@@ -34,6 +34,10 @@ class BookController extends Controller
             ->with('success', 'Buku berhasil ditambahkan!');
     }
 
+    public function show(Book $book)
+    {
+    return view('books.show', compact('book'));
+    }   
     public function edit(Book $book)
     {
         return view('books.edit', compact('book'));
