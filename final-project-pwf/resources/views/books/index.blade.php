@@ -1,85 +1,91 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Buku - Perpustakaan</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 30px;
-        }
+@section('title', 'Daftar Buku - Perpustakaan')
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-        }
+@section('content')
 
-        h1 {
-            color: #333;
-        }
+<style>
+    body {
+        background: #f0f4fa;
+    }
 
-        .btn {
-            display: inline-block;
-            padding: 10px 15px;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            border: none;
-            cursor: pointer;
-        }
+    .book-container {
+        max-width: 1100px;
+        margin: 35px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(16, 43, 80, 0.08);
+    }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
+    h1 {
+        color: #102b50;
+        margin-bottom: 20px;
+    }
 
-        th, td {
-            padding: 12px;
-            border: 1px solid #ddd;
-            text-align: left;
-        }
+    .btn {
+        display: inline-block;
+        padding: 9px 14px;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
 
-        th {
-            background: #2563eb;
-            color: white;
-        }
+    .add {
+        background: #153d6b;
+    }
 
-        .success {
-            background: #d1fae5;
-            padding: 12px;
-            margin-top: 15px;
-            border-radius: 5px;
-        }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
 
-        .action {
-            display: flex;
-            gap: 8px;
-        }
+    th, td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
 
-        .edit {
-            background: #f59e0b;
-        }
+    th {
+        background: #153d6b;
+        color: white;
+    }
 
-        .delete {
-            background: #dc2626;
-        }
-    </style>
-</head>
-<body>
+    .success {
+        background: #d1fae5;
+        padding: 12px;
+        margin-top: 15px;
+        border-radius: 5px;
+    }
 
-<div class="container">
+    .action {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .detail {
+        background: #2563eb;
+    }
+
+    .edit {
+        background: #f59e0b;
+    }
+
+    .delete {
+        background: #dc2626;
+    }
+</style>
+
+<div class="book-container">
+
     <h1>Daftar Buku Perpustakaan</h1>
 
-    <a href="{{ route('books.create') }}" class="btn">
+    <a href="{{ route('books.create') }}" class="btn add">
         + Tambah Buku
     </a>
 
@@ -95,38 +101,51 @@
                 <th>No</th>
                 <th>Judul Buku</th>
                 <th>Penulis</th>
-                <th>Penerbit</th>
+                <th>Kategori</th>
                 <th>Tahun Terbit</th>
                 <th>Stok</th>
                 <th>Aksi</th>
             </tr>
         </thead>
+
         <tbody>
             @forelse($books as $book)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $book->judul }}</td>
                     <td>{{ $book->penulis }}</td>
-                    <td>{{ $book->penerbit ?? '-' }}</td>
+                    <td>{{ $book->category->nama_kategori ?? '-' }}</td>
                     <td>{{ $book->tahun_terbit ?? '-' }}</td>
                     <td>{{ $book->stok }}</td>
+
                     <td>
                         <div class="action">
-                            <a href="{{ route('books.edit', $book->id) }}" class="btn edit">
+
+                            <a href="{{ route('books.show', $book->id) }}"
+                               class="btn detail">
+                                Detail
+                            </a>
+
+                            <a href="{{ route('books.edit', $book->id) }}"
+                               class="btn edit">
                                 Edit
                             </a>
 
-                            <form action="{{ route('books.destroy', $book->id) }}" method="POST"
+                            <form action="{{ route('books.destroy', $book->id) }}"
+                                  method="POST"
                                   onsubmit="return confirm('Yakin ingin menghapus buku ini?')">
                                 @csrf
                                 @method('DELETE')
+
                                 <button type="submit" class="btn delete">
                                     Hapus
                                 </button>
                             </form>
+
                         </div>
                     </td>
                 </tr>
+
             @empty
                 <tr>
                     <td colspan="7" style="text-align:center;">
@@ -136,7 +155,7 @@
             @endforelse
         </tbody>
     </table>
+
 </div>
 
-</body>
-</html>
+@endsection

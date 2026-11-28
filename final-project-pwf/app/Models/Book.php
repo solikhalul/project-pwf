@@ -9,8 +9,13 @@ class Book extends Model
     protected $fillable = [
         'judul',
         'penulis',
-        'penerbit',
         'tahun_terbit',
         'stok',
+        'category_id'
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }

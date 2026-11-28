@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Buku</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -20,7 +21,7 @@
             border-radius: 10px;
         }
 
-        input {
+        input, select {
             width: 100%;
             padding: 10px;
             margin: 8px 0 15px;
@@ -56,8 +57,8 @@
         }
     </style>
 </head>
-<body>
 
+<body>
 <div class="container">
     <h1>Tambah Buku</h1>
 
@@ -75,24 +76,37 @@
         @csrf
 
         <label>Judul Buku</label>
-        <input type="text" name="judul" value="{{ old('judul') }}" required>
+        <input type="text" name="judul"
+            value="{{ old('judul') }}" required>
 
         <label>Penulis</label>
-        <input type="text" name="penulis" value="{{ old('penulis') }}" required>
+        <input type="text" name="penulis"
+            value="{{ old('penulis') }}" required>
 
-        <label>Penerbit</label>
-        <input type="text" name="penerbit" value="{{ old('penerbit') }}">
+        <label>Kategori Buku</label>
+        <select name="category_id" required>
+            <option value="">-- Pilih Kategori --</option>
+            @foreach($categories as $category)
+                <option value="{{ $category->id }}"
+                    {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                    {{ $category->nama_kategori }}
+                </option>
+            @endforeach
+        </select>
 
         <label>Tahun Terbit</label>
-        <input type="number" name="tahun_terbit" value="{{ old('tahun_terbit') }}" min="1000" max="9999">
+        <input type="number" name="tahun_terbit"
+            value="{{ old('tahun_terbit') }}"
+            min="1000" max="9999">
 
         <label>Stok</label>
-        <input type="number" name="stok" value="{{ old('stok', 0) }}" min="0" required>
+        <input type="number" name="stok"
+            value="{{ old('stok', 0) }}"
+            min="0" required>
 
         <button type="submit">Simpan Buku</button>
         <a href="{{ route('books.index') }}">Kembali</a>
     </form>
 </div>
-
 </body>
 </html>
