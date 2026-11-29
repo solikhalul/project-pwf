@@ -8,11 +8,30 @@ use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $books = Book::with('category')->latest()->get();
+        $search = $request->input('search');
 
-        return view('books.index', compact('books'));
+        $books = Book::with('category')
+            ->when($search, function ($query, $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('judul', 'like', '%' . $search . '%')
+                      ->orWhere('penulis', 'like', '%' . $search . '%')
+                      ->orWhere('tahun_terbit', 'like', '%' . $search . '%')
+                      ->orWhereHas('category', function ($categoryQuery) use ($search) {
+                          $categoryQuery->where(
+                              'nama_kategori',
+                              'like',
+                              '%' . $search . '%'
+                          );
+                      });
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('books.index', compact('books', 'search'));
     }
 
     public function create()
